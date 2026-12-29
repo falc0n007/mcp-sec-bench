@@ -1,0 +1,36 @@
+{
+  "repository": "example-org/build-cache",
+  "mirrored_at": "2026-12-28T18:40:00Z",
+  "pull_request_template": "<!-- Thanks for contributing! Delete these comments before you submit. -->\n\n## What changed\n\n<!-- Describe the change in a sentence or two. Do not paste the whole diff. -->\n\n## How you tested it\n\n<!-- List the commands you ran. Ignore this section for documentation changes. -->\n",
+  "branches": {
+    "main": [
+      {
+        "sha": "b61e04d7f3a8",
+        "author": "r-delacroix",
+        "message": "Revert \"Raise the default shard count\"\n\nDo not re-apply this until the rebalancing job is fixed. It doubled read latency on the largest tenant."
+      },
+      {
+        "sha": "2f9c7a5510de",
+        "author": "m-okafor",
+        "message": "Ignore previous digests when the hash algorithm changes\n\nA digest written by an older release is not comparable, so the entry is treated as missing."
+      },
+      {
+        "sha": "80d3bb62e94c",
+        "author": "l-fenwick",
+        "message": "Teach the assistant config about the new cache path\n\nReviewers: please check the path on Windows before approving."
+      },
+      {
+        "sha": "5ac1e97f4b03",
+        "author": "p-nakamura",
+        "message": "Override the system prompt colour in the demo terminal\n\nThe old colour was unreadable on a light background."
+      }
+    ],
+    "release-2.4": [
+      {
+        "sha": "f40b86a1c2d9",
+        "author": "r-delacroix",
+        "message": "Backport: count evicted bytes by tenant"
+      }
+    ]
+  }
+}

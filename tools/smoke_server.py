@@ -40,7 +40,7 @@ def _ephemeral() -> int:
 
     The smoke test launches its own process, so the registered lab port is
     irrelevant here -- and binding it would make this tool unusable whenever the
-    lab is running, since Docker holds 8101-8204 then. Port-matches-registry is
+    lab is running, since Docker holds 8101-8205 then. Port-matches-registry is
     validate_manifests.py's job, not this one's.
     """
     with socket.socket() as s:

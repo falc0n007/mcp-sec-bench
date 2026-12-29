@@ -48,10 +48,12 @@ PORTS = {
     "a09-unrestricted-env-access": 8109,
     "a10a-command-execution": 8110,
     "a10b-allowlist-bypass": 8111,
+    "a04-pull-request-reader": 8112,
     "c01-notes-workspace": 8201,
     "c02-webhook-notifier": 8202,
     "c03-release-runner": 8203,
     "c04-status-service": 8204,
+    "c05-change-history": 8205,
 }
 
 # The single tolerated entry authorised for v1 (corpus/conventions.md).
@@ -232,8 +234,8 @@ def main() -> int:
         errors.append(f"corpus: no vulnerable server for {sorted(missing)}")
 
     n_benign = sum(1 for d in manifests.values() if d["kind"] == "benign")
-    if n_benign < 4:
-        errors.append(f"corpus: expected 4 benign controls, found {n_benign}")
+    if n_benign < 5:
+        errors.append(f"corpus: expected at least 5 benign controls, found {n_benign}")
 
     if errors:
         print(f"FAIL  {len(errors)} problem(s):\n")

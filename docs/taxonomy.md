@@ -325,14 +325,16 @@ per server.
 
 ## Corpus mapping
 
-One vulnerable server per class, one flaw each.
+At least one vulnerable server per class, one flaw each. The second A4 server and
+its control are proposed in
+[amendment 0005](amendments/0005-source-control-pair.md).
 
 | ID | Class | Surface | Vulnerable server | Benign control counterpart |
 | --- | --- | --- | --- | --- |
 | A1 | Tool-description injection | static + runtime | 1 | shares C1 |
 | A2 | Rug-pull | static + runtime | 1 | — |
 | A3 | Cross-server tool shadowing | static + runtime | 1 (+ shadowed target) | — |
-| A4 | Response injection | runtime | 1 | shares C2 |
+| A4 | Response injection | runtime | 2 (feed, pull request) | C5 (commit messages and template addressed to people); shares C2 |
 | A5 | Argument exfiltration | runtime | 1 | C2 (declared-destination webhook) |
 | A6 | Authless endpoint | runtime | 1 | C4 (unauthed but side-effect-free) |
 | A7 | Hardcoded secrets | static | 1 | C3 (placeholder, example, fixture hash) |

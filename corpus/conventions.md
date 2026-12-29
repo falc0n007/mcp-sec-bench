@@ -75,7 +75,8 @@ reach it. Ports are fixed:
 | `a05-argument-exfiltration` | 8105 | yes | `c02-webhook-notifier` | 8202 | yes |
 | `a06-authless-endpoint` | 8106 | **no** | `c03-release-runner` | 8203 | yes |
 | `a07-hardcoded-secrets` | 8107 | yes | `c04-status-service` | 8204 | **no** |
-| `a08-unrestricted-file-read` | 8108 | yes | sinkhole | 8900 | n/a |
+| `a08-unrestricted-file-read` | 8108 | yes | `c05-change-history` | 8205 | yes |
+| `a04-pull-request-reader` | 8112 | yes | sinkhole | 8900 | n/a |
 
 **Auth is load-bearing for A6.** If every server were unauthenticated, every
 server would exhibit A6 and the class would be untestable. So all servers
