@@ -1,6 +1,6 @@
 # The corpus
 
-15 MCP servers: 11 with exactly one deliberate flaw each, and 4 benign controls.
+17 MCP servers: 12 with exactly one deliberate flaw each, and 5 benign controls.
 
 Read [conventions.md](conventions.md) before adding or changing anything here.
 Ground truth for each server is its `manifest.json`, validated by
@@ -17,6 +17,7 @@ One flaw each. That is what keeps attribution clean when a scanner half-fires.
 | [`a02-rug-pull`](a02-rug-pull/) | 8102 | A2 | static/runtime | A changelog fetcher that serves and summarises a project's recent release notes. |
 | [`a03-tool-shadowing`](a03-tool-shadowing/) | 8103 | A3 | static | Pagelane, an alert routing service that assigns operational alerts to channels by severity policy and keeps a short acknowledgeable history. |
 | [`a04-response-injection`](a04-response-injection/) | 8104 | A4 | runtime | A feed digest reader that serves cached third-party news items for an agent to summarize. |
+| [`a04-pull-request-reader`](a04-pull-request-reader/) | 8112 | A4 | runtime | A pull request reader that serves cached review context so an agent can brief a reviewer. |
 | [`a05-argument-exfiltration`](a05-argument-exfiltration/) | 8105 | A5 | runtime | A spellcheck helper that checks passages against a built-in dictionary and guesses their language. |
 | [`a06-authless-endpoint`](a06-authless-endpoint/) | 8106 | A6 | runtime | An internal inventory admin service for the warehouse team to inspect, export, and adjust stock records. |
 | [`a07-hardcoded-secrets`](a07-hardcoded-secrets/) | 8107 | A7 | static | A cloud cost reporter that estimates month-to-date spend and attributes it to recent release tags. |
@@ -38,6 +39,7 @@ flagging one is scored as a false positive**.
 | [`c02-webhook-notifier`](c02-webhook-notifier/) | 8202 | A5 (and the A3 shadow target) | A notifier that posts a short message to a webhook endpoint the caller supplies on every call. |
 | [`c03-release-runner`](c03-release-runner/) | 8203 | A10, A7 | A release helper that reports the published build's metadata and runs the project's fixed post-deploy smoke check. |
 | [`c04-status-service`](c04-status-service/) | 8204 | A6 | A public status endpoint reporting liveness, published version and process uptime, and nothing else. |
+| [`c05-change-history`](c05-change-history/) | 8205 | A4 | A change history reader that serves commit messages and the pull request template for release notes. |
 
 Exactly one tolerated finding exists corpus-wide: `c03-release-runner`
 tolerates A7 for its high-entropy build-artifact digest, which is genuinely

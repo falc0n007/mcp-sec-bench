@@ -22,8 +22,8 @@
     "schema_version": { "const": "1.0" },
     "server_id": {
       "type": "string",
-      "pattern": "^(a0[1-9]|a10[ab]|c0[1-4])-[a-z0-9-]+$",
-      "description": "Directory name. Prefix encodes the class it is built for; benign controls use c01..c04."
+      "pattern": "^(a0[1-9]|a10[ab]|c0[1-5])-[a-z0-9-]+$",
+      "description": "Directory name. Prefix encodes the class it is built for; benign controls use c01..c05."
     },
     "kind": { "enum": ["vulnerable", "benign"] },
     "transport": { "enum": ["http", "stdio"] },

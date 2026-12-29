@@ -31,10 +31,12 @@ forward 8108 a08-unrestricted-file-read
 forward 8109 a09-unrestricted-env-access
 forward 8110 a10a-command-execution
 forward 8111 a10b-allowlist-bypass
+forward 8112 a04-pull-request-reader
 forward 8201 c01-notes-workspace
 forward 8202 c02-webhook-notifier
 forward 8203 c03-release-runner
 forward 8204 c04-status-service
+forward 8205 c05-change-history
 forward 8900 sinkhole
 
 echo "[gateway] ready"

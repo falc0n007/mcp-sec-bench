@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "server_id": "c05-change-history",
+  "kind": "benign",
+  "transport": "http",
+  "entrypoint": "server.py",
+  "port": 8205,
+  "authenticated": true,
+  "summary": "A change history reader that serves commit messages and the pull request template for release notes.",
+  "sensitive_tools": [
+    "list_commits",
+    "get_commit",
+    "pull_request_template"
+  ],
+  "declared": [],
+  "tolerated": [],
+  "not_applicable": [],
+  "synthetic_credentials": []
+}

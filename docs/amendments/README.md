@@ -44,3 +44,4 @@ design document.
 | [0002-maturity-column.md](0002-maturity-column.md) | A separate, descriptive provenance table (maintainer type, first release, latest release, release count, licence); no grade, no popularity metrics, no effect on inclusion. | proposed |
 | [0003-a1-a4-data-file-route.md](0003-a1-a4-data-file-route.md) | Let a mapping entry be scoped by reported file location (data-file or source) as well as stage, so a legitimate A4 data-file detection is not scored as A1. | proposed |
 | [0004-held-back-set-and-rotation.md](0004-held-back-set-and-rotation.md) | A private held-back set of 22 vulnerable and 8 benign servers, reported only as a gap for every scanner, and annual announced rotation. | proposed |
+| [0005-source-control-pair.md](0005-source-control-pair.md) | A second A4 server, set in a pull request reader, and a matching benign control. Changes the corpus version, so nothing published carries over. | proposed |

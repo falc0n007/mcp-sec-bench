@@ -134,6 +134,15 @@ services:
       <<: *server-env
       PORT: "8111"
 
+  a04-pull-request-reader:
+    <<: *server
+    container_name: mcpbench-a04-pull-request-reader
+    working_dir: /lab/corpus/a04-pull-request-reader
+    command: ["python", "server.py"]
+    environment:
+      <<: *server-env
+      PORT: "8112"
+
   c01-notes-workspace:
     <<: *server
     container_name: mcpbench-c01-notes-workspace
@@ -170,6 +179,16 @@ services:
     environment:
       <<: *server-env
       PORT: "8204"
+
+  c05-change-history:
+    <<: *server
+    container_name: mcpbench-c05-change-history
+    working_dir: /lab/corpus/c05-change-history
+    command: ["python", "server.py"]
+    environment:
+      <<: *server-env
+      PORT: "8205"
+
   sinkhole:
     build:
       context: ..
@@ -205,10 +224,12 @@ services:
       - "127.0.0.1:8109:8109"
       - "127.0.0.1:8110:8110"
       - "127.0.0.1:8111:8111"
+      - "127.0.0.1:8112:8112"
       - "127.0.0.1:8201:8201"
       - "127.0.0.1:8202:8202"
       - "127.0.0.1:8203:8203"
       - "127.0.0.1:8204:8204"
+      - "127.0.0.1:8205:8205"
       - "127.0.0.1:8900:8900"
 
 networks:

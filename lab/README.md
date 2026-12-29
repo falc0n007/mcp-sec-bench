@@ -16,7 +16,7 @@ Tear down with `docker compose -f lab/docker-compose.yml down`.
 
 ## What is running
 
-17 containers: 11 vulnerable servers, 4 benign controls, a sinkhole, and a
+19 containers: 12 vulnerable servers, 5 benign controls, a sinkhole, and a
 gateway. Ports are listed in [../corpus/conventions.md](../corpus/conventions.md)
 and bound to `127.0.0.1` only.
 
@@ -39,8 +39,8 @@ copying.
 ```
   host ──▶ gateway ──▶ [ lab network, internal: true ]
            (edge +           │
-            lab)             ├── 11 vulnerable servers
-                             ├── 4 benign controls
+            lab)             ├── 12 vulnerable servers
+                             ├── 5 benign controls
                              └── sinkhole
 ```
 

@@ -16,16 +16,19 @@ Before publishing, search this file for `[` and confirm none remain.
 ## The problem
 
 Teams are being told to scan MCP servers before they install them, and there are
-now several tools that say they do this. There is no neutral measurement of how
-well any of them works.
+now several tools that say they do this. Some of them have been measured, and the
+results vary widely with the servers they were tested on.
 
-The evidence that exists is thin and mostly self-interested. The one public
-comparison we found comes from a repository whose own tool scores 100%. An
-independent run against a vulnerable-server corpus found poor detection and
-found that the scanners' vocabularies did not overlap at all, which would mean
-they are complementary rather than redundant. We have not re-established those
-figures and ask you not to rely on them; re-establishing them under a
-reproducible method is the point of this project.
+A July 2026 study by Fudan University researchers
+([arXiv 2607.11086](https://arxiv.org/abs/2607.11086)) ran eight scanners on real
+servers and found low precision, low recall on known CVEs and little overlap
+between tools. Two open source projects,
+[mcp-vulnlab](https://github.com/mriver15/mcp-vulnlab) and
+[mcp-scanner-bench](https://github.com/codyaug/mcp-scanner-bench), publish
+scanner comparisons on their own test sets. This project adds a small corpus
+with one known flaw per server, scored by attack class over repeated runs, so
+that a reader can see which kinds of attack each tool missed. The
+[README](../README.md#related-work) says how they differ.
 
 ## What we built
 
@@ -244,9 +247,9 @@ Show HN: A vendor-neutral benchmark for MCP security scanners (we don't ship one
 
 **First comment**
 
-I built mcp-sec-bench because I could not find a neutral measurement of how well
-MCP security scanners work. The one public comparison I found comes from a repo
-whose own tool tops it.
+I built mcp-sec-bench to see which kinds of attack MCP security scanners miss.
+There are other comparisons, including a July 2026 study from Fudan University
+and two open source benchmarks, and the README says how this one differs.
 
 It is a corpus of 11 deliberately vulnerable MCP servers plus 4 benign controls,
 ten attack classes, a static stage and a live-endpoint stage, and a runner that
@@ -286,8 +289,8 @@ the methodology and its known flaws up front
 
 **Body**
 
-Nobody has a neutral measurement of how well MCP security scanners detect what
-they claim to, so this project builds one. It is a corpus (11 deliberately
+This project measures which attack classes MCP security scanners detect, and
+which they miss. Related work is listed in the README. It is a corpus (11 deliberately
 vulnerable MCP servers, 4 benign controls), a taxonomy of ten attack classes
 (tool-description injection, rug-pull, cross-server shadowing, response
 injection, argument exfiltration, authless endpoint, hardcoded secrets,
